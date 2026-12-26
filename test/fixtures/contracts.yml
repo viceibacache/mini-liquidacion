@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  contract_type: MyString
+  base_salary: 
+  start_date: 2026-12-26
+  end_date: 2026-12-26
+
+two:
+  employee: two
+  contract_type: MyString
+  base_salary: 
+  start_date: 2026-12-26
+  end_date: 2026-12-26

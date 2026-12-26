@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  contract: one
+  payroll_period: one
+  kind: MyString
+  amount: 
+
+two:
+  contract: two
+  payroll_period: two
+  kind: MyString
+  amount: 
