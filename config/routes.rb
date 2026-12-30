@@ -9,6 +9,11 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "employees#index"
+
+  # shallow: el contrato se crea bajo su trabajador, pero se consulta y edita por su propio id.
+  # Sin index: los contratos se listan en la ficha del trabajador.
+  resources :employees do
+    resources :contracts, shallow: true, except: :index
+  end
 end

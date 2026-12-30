@@ -1,0 +1,18 @@
+<% content_for :title, "Contrato" %>
+<h1>Contrato</h1>
+
+<dl>
+  <dt>Trabajador</dt>
+  <dd><%= link_to "#{@contract.employee.first_name} #{@contract.employee.last_name}", @contract.employee %></dd>
+  <dt>Tipo</dt>
+  <dd><%= contract_type_label(@contract.contract_type) %></dd>
+  <dt>Sueldo base</dt>
+  <dd><%= clp(@contract.base_salary) %></dd>
+  <dt>Inicio</dt>
+  <dd><%= @contract.start_date.strftime("%d-%m-%Y") %></dd>
+  <dt>Término</dt>
+  <dd><%= @contract.end_date&.strftime("%d-%m-%Y") || "Sin término" %></dd>
+</dl>
+
+<p><%= link_to "Editar", edit_contract_path(@contract) %></p>
+<%= button_to "Eliminar", @contract, method: :delete, form: { data: { turbo_confirm: "¿Eliminar este contrato?" } } %>

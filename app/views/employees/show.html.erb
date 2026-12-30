@@ -1,0 +1,31 @@
+<% content_for :title, "#{@employee.first_name} #{@employee.last_name}" %>
+<h1><%= @employee.first_name %> <%= @employee.last_name %></h1>
+<p>RUT: <%= @employee.rut %></p>
+
+<p><%= link_to "Editar", edit_employee_path(@employee) %></p>
+<%= button_to "Eliminar", @employee, method: :delete, form: { data: { turbo_confirm: "¿Eliminar este trabajador?" } } %>
+
+<h2>Contratos</h2>
+<p><%= link_to "Nuevo contrato", new_employee_contract_path(@employee) %></p>
+
+<% if @contracts.empty? %>
+  <p>Este trabajador no tiene contratos.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr><th>Tipo</th><th>Sueldo base</th><th>Inicio</th><th>Término</th></tr>
+    </thead>
+    <tbody>
+      <% @contracts.each do |contract| %>
+        <tr>
+          <td><%= link_to contract_type_label(contract.contract_type), contract %></td>
+          <td><%= clp(contract.base_salary) %></td>
+          <td><%= contract.start_date.strftime("%d-%m-%Y") %></td>
+          <td><%= contract.end_date&.strftime("%d-%m-%Y") || "Sin término" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p><%= link_to "Volver a trabajadores", employees_path %></p>

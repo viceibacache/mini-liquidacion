@@ -1,0 +1,22 @@
+<% content_for :title, "Trabajadores" %>
+<h1>Trabajadores</h1>
+
+<p><%= link_to "Nuevo trabajador", new_employee_path %></p>
+
+<% if @employees.empty? %>
+  <p>Todavía no hay trabajadores.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr><th>RUT</th><th>Nombre</th></tr>
+    </thead>
+    <tbody>
+      <% @employees.each do |employee| %>
+        <tr>
+          <td><%= employee.rut %></td>
+          <td><%= link_to "#{employee.first_name} #{employee.last_name}", employee %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

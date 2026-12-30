@@ -1,0 +1,22 @@
+<%= form_with model: model do |form| %>
+  <%= render "shared/errors", record: contract %>
+
+  <p>
+    <%= form.label :contract_type, "Tipo de contrato" %>
+    <%= form.select :contract_type, contract_type_options, { prompt: "Selecciona un tipo" }, required: true %>
+  </p>
+  <p>
+    <%= form.label :base_salary, "Sueldo base" %>
+    <%= form.number_field :base_salary, required: true, min: 1, step: 1 %>
+  </p>
+  <p>
+    <%= form.label :start_date, "Fecha de inicio" %>
+    <%= form.date_field :start_date, required: true %>
+  </p>
+  <p>
+    <%= form.label :end_date, "Fecha de término (opcional)" %>
+    <%= form.date_field :end_date %>
+  </p>
+
+  <%= form.submit "Guardar" %>
+<% end %>

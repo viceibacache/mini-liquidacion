@@ -1,0 +1,5 @@
+<% content_for :title, "Nuevo contrato" %>
+<h1>Nuevo contrato para <%= @employee.first_name %> <%= @employee.last_name %></h1>
+
+<%= render "form", contract: @contract, model: [ @employee, @contract ] %>
+<p><%= link_to "Cancelar", @employee %></p>

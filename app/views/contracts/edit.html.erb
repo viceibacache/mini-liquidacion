@@ -1,0 +1,5 @@
+<% content_for :title, "Editar contrato" %>
+<h1>Editar contrato</h1>
+
+<%= render "form", contract: @contract, model: @contract %>
+<p><%= link_to "Cancelar", @contract %></p>

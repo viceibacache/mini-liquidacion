@@ -1,0 +1,18 @@
+<%= form_with model: employee do |form| %>
+  <%= render "shared/errors", record: employee %>
+
+  <p>
+    <%= form.label :rut, "RUT" %>
+    <%= form.text_field :rut, required: true, placeholder: "12345678-5" %>
+  </p>
+  <p>
+    <%= form.label :first_name, "Nombre" %>
+    <%= form.text_field :first_name, required: true %>
+  </p>
+  <p>
+    <%= form.label :last_name, "Apellido" %>
+    <%= form.text_field :last_name, required: true %>
+  </p>
+
+  <%= form.submit "Guardar" %>
+<% end %>
