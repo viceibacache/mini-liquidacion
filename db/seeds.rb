@@ -1,10 +1,10 @@
 # Trabajadores y sus contratos
 [
-  { rut: "12345678-5", first_name: "Ana", last_name: "Pérez",
+  { rut: "12345678-5", first_name: "Aragorn", last_name: "Elessar",
     contract: { contract_type: "indefinido", base_salary: 1_200_000, start_date: Date.new(2025, 3, 1) } },
-  { rut: "11111111-1", first_name: "Luis", last_name: "Soto",
+  { rut: "11111111-1", first_name: "Peregrin", last_name: "Took",
     contract: { contract_type: "plazo_fijo", base_salary: 850_000, start_date: Date.new(2026, 10, 1), end_date: Date.new(2027, 3, 31) } },
-  { rut: "9876543-3", first_name: "Carla", last_name: "Rojas",
+  { rut: "9876543-3", first_name: "Samwise", last_name: "Gamgee",
     contract: { contract_type: "obra", base_salary: 700_000, start_date: Date.new(2026, 11, 1) } },
   { rut: "1232345-K", first_name: "Bilbo", last_name: "Baggins",
       contract: { contract_type: "indefinido", base_salary: 1_000_000, start_date: Date.new(2025, 4, 1) } },
