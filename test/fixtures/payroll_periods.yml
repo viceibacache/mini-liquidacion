@@ -1,11 +1,9 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  year: 1
-  month: 1
-  status: 1
+  year: 2026
+  month: 11
+  status: closed
 
 two:
-  year: 1
-  month: 1
-  status: 1
+  year: 2026
+  month: 12
+  status: open

@@ -3,7 +3,7 @@ class Contract < ApplicationRecord
   has_many :payroll_novelties, dependent: :destroy
   has_many :payslips, dependent: :restrict_with_error
 
-  enum :contract_type, { indefinido: "indefinido", plazo_fijo: "plazo_fijo", obra: "obra" }
+  enum :contract_type, { indefinido: "indefinido", plazo_fijo: "plazo_fijo", obra: "obra" }, validate: true
 
   validates :base_salary, numericality: { only_integer: true, greater_than: 0 }
   validates :start_date, presence: true
@@ -14,7 +14,7 @@ class Contract < ApplicationRecord
   private
 
   def end_date_after_start_date
-    return if end_date.blank? || end_date >= start_date
+    return if start_date.blank? || end_date.blank? || end_date >= start_date
     errors.add(:end_date, "debe ser posterior a la fecha de inicio")
   end
 end

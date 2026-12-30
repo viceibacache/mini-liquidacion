@@ -16,9 +16,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_180447) do
 
   create_table "contracts", force: :cascade do |t|
     t.bigint "employee_id", null: false
-    t.string "contract_type"
-    t.bigint "base_salary"
-    t.date "start_date"
+    t.string "contract_type", null: false
+    t.bigint "base_salary", null: false
+    t.date "start_date", null: false
     t.date "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -26,9 +26,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_180447) do
   end
 
   create_table "employees", force: :cascade do |t|
-    t.string "rut"
-    t.string "first_name"
-    t.string "last_name"
+    t.string "rut", null: false
+    t.string "first_name", null: false
+    t.string "last_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["rut"], name: "index_employees_on_rut", unique: true
@@ -37,8 +37,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_180447) do
   create_table "payroll_novelties", force: :cascade do |t|
     t.bigint "contract_id", null: false
     t.bigint "payroll_period_id", null: false
-    t.string "kind"
-    t.bigint "amount"
+    t.string "kind", null: false
+    t.bigint "amount", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["contract_id"], name: "index_payroll_novelties_on_contract_id"
@@ -46,19 +46,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_180447) do
   end
 
   create_table "payroll_periods", force: :cascade do |t|
-    t.integer "year"
-    t.integer "month"
-    t.integer "status"
+    t.integer "year", null: false
+    t.integer "month", null: false
+    t.string "status", default: "open", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["year", "month"], name: "index_payroll_periods_on_year_and_month", unique: true
   end
 
   create_table "payslip_lines", force: :cascade do |t|
     t.bigint "payslip_id", null: false
-    t.string "category"
-    t.string "code"
-    t.string "description"
-    t.bigint "amount"
+    t.string "category", null: false
+    t.string "code", null: false
+    t.string "description", null: false
+    t.bigint "amount", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["payslip_id"], name: "index_payslip_lines_on_payslip_id"
@@ -67,10 +68,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_180447) do
   create_table "payslips", force: :cascade do |t|
     t.bigint "contract_id", null: false
     t.bigint "payroll_period_id", null: false
-    t.bigint "taxable_total"
-    t.bigint "net_total"
+    t.bigint "taxable_total", null: false
+    t.bigint "net_total", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["contract_id", "payroll_period_id"], name: "index_payslips_on_contract_id_and_payroll_period_id", unique: true
     t.index ["contract_id"], name: "index_payslips_on_contract_id"
     t.index ["payroll_period_id"], name: "index_payslips_on_payroll_period_id"
   end

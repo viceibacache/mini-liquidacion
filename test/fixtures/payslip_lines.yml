@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
   payslip: one
-  category: MyString
-  code: MyString
-  description: MyString
-  amount: 
+  category: taxable_income
+  code: sueldo_base
+  description: Sueldo base
+  amount: 1000000
 
 two:
   payslip: two
-  category: MyString
-  code: MyString
-  description: MyString
-  amount: 
+  category: taxable_income
+  code: sueldo_base
+  description: Sueldo base
+  amount: 800000

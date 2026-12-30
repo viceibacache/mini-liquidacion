@@ -1,7 +1,10 @@
 require "test_helper"
 
 class PayrollPeriodTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  test "requiere un estado válido" do
+    period = payroll_periods(:one)
+    period.status = "otro"
+    assert_not period.valid?
+    assert period.errors.key?(:status)
+  end
 end
