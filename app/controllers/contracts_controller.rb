@@ -3,6 +3,7 @@ class ContractsController < ApplicationController
   before_action :set_contract, only: %i[ show edit update destroy ]
 
   def show
+    @novelties = @contract.payroll_novelties.recent_first
   end
 
   def new
@@ -14,10 +15,8 @@ class ContractsController < ApplicationController
 
   def create
     @contract = Contract.new(contract_params)
-    # << guarda el contrato, salvo que falle una validación o lo rechace el before_add de Employee.
-    @employee.contracts << @contract
 
-    if @contract.persisted?
+    if CreateContract.call(employee: @employee, contract: @contract).success?
       redirect_to @contract, notice: "Contrato creado."
     else
       render :new, status: :unprocessable_content
@@ -33,10 +32,12 @@ class ContractsController < ApplicationController
   end
 
   def destroy
-    if @contract.destroy
+    result = DeleteContract.call(contract: @contract)
+
+    if result.success?
       redirect_to @contract.employee, notice: "Contrato eliminado.", status: :see_other
     else
-      redirect_to @contract, alert: "No se puede eliminar un contrato con liquidaciones.", status: :see_other
+      redirect_to @contract, alert: result.errors.to_sentence, status: :see_other
     end
   end
 

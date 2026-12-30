@@ -21,7 +21,7 @@
   end
 end
 
-# Contrato anterior de Bilbo: plazo fijo que luego pasó a indefinido
+# Contrato anterior de Bilbo
 bilbo = Employee.find_by!(rut: "1232345-K")
 bilbo.contracts.find_or_create_by!(start_date: Date.new(2024, 10, 1)) do |c|
   c.contract_type = "plazo_fijo"

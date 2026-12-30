@@ -14,6 +14,8 @@ Rails.application.routes.draw do
   # shallow: el contrato se crea bajo su trabajador, pero se consulta y edita por su propio id.
   # Sin index: los contratos se listan en la ficha del trabajador.
   resources :employees do
-    resources :contracts, shallow: true, except: :index
+    resources :contracts, shallow: true, except: :index do
+      resources :payroll_novelties, only: %i[ new create ]
+    end
   end
 end

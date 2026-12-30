@@ -16,3 +16,25 @@
 
 <p><%= link_to "Editar", edit_contract_path(@contract) %></p>
 <%= button_to "Eliminar", @contract, method: :delete, form: { data: { turbo_confirm: "¿Eliminar este contrato?" } } %>
+
+<h2>Novedades</h2>
+<p><%= link_to "Nueva novedad", new_contract_payroll_novelty_path(@contract) %></p>
+
+<% if @novelties.empty? %>
+  <p>Este contrato no tiene novedades.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr><th>Período</th><th>Tipo</th><th>Monto</th></tr>
+    </thead>
+    <tbody>
+      <% @novelties.each do |novelty| %>
+        <tr>
+          <td><%= period_label(novelty.payroll_period) %></td>
+          <td><%= novelty_kind_label(novelty.kind) %></td>
+          <td><%= clp(novelty.amount) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

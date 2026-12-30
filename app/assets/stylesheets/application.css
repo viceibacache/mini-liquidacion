@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Novedades: las horas extra se ingresan en horas; el resto, en pesos. */
+.novelty-form:has(option[value="horas_extra"]:checked) .novelty-amount,
+.novelty-form:not(:has(option[value="horas_extra"]:checked)) .novelty-hours {
+  display: none;
+}

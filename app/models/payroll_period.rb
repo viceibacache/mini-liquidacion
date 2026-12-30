@@ -7,4 +7,8 @@ class PayrollPeriod < ApplicationRecord
   validates :year, presence: true
   validates :month, inclusion: { in: 1..12 }
   validates :month, uniqueness: { scope: :year }
+
+  def dates
+    Date.new(year, month).all_month
+  end
 end

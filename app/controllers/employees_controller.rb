@@ -35,10 +35,12 @@ class EmployeesController < ApplicationController
   end
 
   def destroy
-    if @employee.destroy
+    result = DeleteEmployee.call(employee: @employee)
+
+    if result.success?
       redirect_to employees_path, notice: "Trabajador eliminado.", status: :see_other
     else
-      redirect_to @employee, alert: "No se puede eliminar un trabajador con contratos.", status: :see_other
+      redirect_to @employee, alert: result.errors.to_sentence, status: :see_other
     end
   end
 

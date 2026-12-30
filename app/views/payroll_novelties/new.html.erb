@@ -1,0 +1,32 @@
+<% content_for :title, "Nueva novedad" %>
+<h1>Nueva novedad para <%= @contract.employee.first_name %> <%= @contract.employee.last_name %></h1>
+
+<% if @periods.empty? %>
+  <%= render "shared/errors", record: @form %>
+  <p>No hay períodos disponibles para este contrato.</p>
+<% else %>
+  <%= form_with model: @form, url: contract_payroll_novelties_path(@contract), class: "novelty-form" do |form| %>
+    <%= render "shared/errors", record: @form %>
+
+    <p>
+      <%= form.label :payroll_period_id, "Período" %>
+      <%= form.select :payroll_period_id, @periods.map { |period| [ period_label(period), period.id ] }, { prompt: "Selecciona un período" }, required: true %>
+    </p>
+    <p>
+      <%= form.label :kind, "Tipo de novedad" %>
+      <%= form.select :kind, novelty_kind_options, { prompt: "Selecciona un tipo" }, required: true %>
+    </p>
+    <%# El CSS muestra solo el campo del tipo elegido. Sin required: un campo oculto obligatorio bloquearía el envío. %>
+    <p class="novelty-hours">
+      <%= form.label :hours, "Horas extra" %>
+      <%= form.number_field :hours, min: 0.01, step: 0.01 %>
+    </p>
+    <p class="novelty-amount">
+      <%= form.label :amount, "Monto en pesos" %>
+      <%= form.number_field :amount, min: 1, step: 1 %>
+    </p>
+
+    <%= form.submit "Guardar" %>
+  <% end %>
+<% end %>
+<p><%= link_to "Cancelar", @contract %></p>

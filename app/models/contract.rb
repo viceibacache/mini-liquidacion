@@ -14,6 +14,10 @@ class Contract < ApplicationRecord
 
   scope :active, -> { where(end_date: nil).or(where(end_date: Date.current..)) }
 
+  def active_in?(period)
+    start_date <= period.dates.end && (end_date.nil? || end_date >= period.dates.begin)
+  end
+
   # Un sueldo vacío lo informa la validación numericality.
   def check_indefinite_salary
     return unless indefinido? && base_salary
